@@ -1,0 +1,27 @@
+name: Build and Test Docker Image
+
+# This tells GitHub WHEN to run the pipeline (on every push to the main branch)
+on:
+  push:
+    branches: [ "main", "master" ]
+  pull_request:
+    branches: [ "main", "master" ]
+
+jobs:
+  build-and-test:
+    # Use a fresh, clean Ubuntu virtual machine hosted by GitHub
+    runs-on: ubuntu-latest
+
+    steps:
+    # Step A: Download your repository's code onto the runner machine
+    - name: Check out application code
+      uses: actions/checkout@v4
+
+    # Step B: Log into Docker (pre-installed on the runner) and build the image
+    - name: Build the Docker image
+      run: |
+        docker build -t my-login-app:latest .
+        
+    # Step C: A quick sanity check to ensure the image exists on the runner
+    - name: Verify Docker Image Built Successfully
+      run: docker images
